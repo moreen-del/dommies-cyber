@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechNeon Cyber Shop | Printing, Lamination, Electronics & More</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'neon-blue': '#00f3ff',
+            'neon-purple': '#bf00ff',
+            'neon-pink': '#ff00ff',
+            'cyber-dark': '#0a0a16',
+            'cyber-darker': '#050508',
+          },
+          fontFamily: {
+            cyber: ['Orbitron', 'sans-serif'],
+          },
+          animation: {
+            'neon-pulse': 'neonPulse 2s infinite',
+          },
+          keyframes: {
+            neonPulse: {
+              '0%, 100%': { textShadow: '0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #00f3ff, 0 0 80px #00f3ff, 0 0 90px #00f3ff, 0 0 100px #00f3ff, 0 0 150px #00f3ff' },
+              '50%': { textShadow: '0 0 4px #fff, 0 0 10px #fff, 0 0 18px #fff, 0 0 30px #00f3ff, 0 0 60px #00f3ff, 0 0 70px #00f3ff, 0 0 80px #00f3ff, 0 0 100px #00f3ff' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style id="app-style">
+    body {
+      background-color: #0a0a16;
+      background-image: 
+        linear-gradient(rgba(10, 10, 22, 0.97), rgba(10, 10, 22, 0.97)),
+        url('https://cdn.pixabay.com/photo/2017/01/18/10/43/crowd-1989584_1280.png');
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .neon-text {
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f3ff, 0 0 20px #00f3ff, 0 0 25px #00f3ff, 0 0 30px #00f3ff, 0 0 35px #00f3ff;
+    }
+
+    .neon-text-purple {
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #bf00ff, 0 0 20px #bf00ff, 0 0 25px #bf00ff, 0 0 30px #bf00ff, 0 0 35px #bf00ff;
+    }
+    
+    .neon-text-pink {
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00ff, 0 0 20px #ff00ff, 0 0 25px #ff00ff, 0 0 30px #ff00ff, 0 0 35px #ff00ff;
+    }
+
+    .neon-border {
+      border: 2px solid #00f3ff;
+      box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.5);
+    }
+
+    .neon-border-purple {
+      border: 2px solid #bf00ff;
+      box-shadow: 0 0 10px #bf00ff, 0 0 20px rgba(191, 0, 255, 0.5);
+    }
+
+    .neon-border-pink {
+      border: 2px solid #ff00ff;
+      box-shadow: 0 0 10px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+
+    .neon-button {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 0.25rem;
+      background-color: transparent;
+      border: 2px solid #00f3ff;
+      box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.5);
+    }
+
+    .neon-button:hover, .neon-button:focus {
+      color: #0a0a16;
+      background-color: #00f3ff;
+      box-shadow: 0 0 15px #00f3ff, 0 0 30px rgba(0, 243, 255, 0.8);
+    }
+
+    .neon-button-purple {
+      border: 2px solid #bf00ff;
+      box-shadow: 0 0 10px #bf00ff, 0 0 20px rgba(191, 0, 255, 0.5);
+    }
+
+    .neon-button-purple:hover, .neon-button-purple:focus {
+      background-color: #bf00ff;
+      box-shadow: 0 0 15px #bf00ff, 0 0 30px rgba(191, 0, 255, 0.8);
+    }
+
+    .neon-button-pink {
+      border: 2px solid #ff00ff;
+      box-shadow: 0 0 10px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+
+    .neon-button-pink:hover, .neon-button-pink:focus {
+      background-color: #ff00ff;
+      box-shadow: 0 0 15px #ff00ff, 0 0 30px rgba(255, 0, 255, 0.8);
+    }
+
+    .cyberpunk-card {
+      background: linear-gradient(145deg, rgba(10, 10, 22, 0.9), rgba(5, 5, 8, 0.95));
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+    }
+    
+    .cyberpunk-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .upload-zone {
+      background: rgba(10, 10, 22, 0.5);
+      border: 2px dashed #00f3ff;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      background: rgba(0, 243, 255, 0.1);
+      border-color: #00f3ff;
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+    }
+
+    .nav-link {
+      position: relative;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #00f3ff;
+      transform: scaleX(0);
+      transform-origin: bottom right;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 5px #00f3ff, 0 0 10px rgba(0, 243, 255, 0.5);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    .nav-link:hover {
+      color: #00f3ff;
+      text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+    }
+
+    #logo-text {
+      background: linear-gradient(to right, #00f3ff, #bf00ff, #ff00ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonPulse 2s infinite;
+      font-weight: 800;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        text-shadow: 0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #00f3ff, 0 0 80px #00f3ff, 0 0 90px #00f3ff, 0 0 100px #00f3ff, 0 0 150px #00f3ff;
+      }
+      50% {
+        text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 18px #fff, 0 0 30px #00f3ff, 0 0 60px #00f3ff, 0 0 70px #00f3ff, 0 0 80px #00f3ff, 0 0 100px #00f3ff;
+      }
+    }
+
+    .service-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .product-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+    
+    .glitch-effect {
+      position: relative;
+    }
+
+    .glitch-effect::before, .glitch-effect::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      color: white;
+    }
+
+    .glitch-effect::before {
+      left: 2px;
+      text-shadow: -2px 0 #00f3ff;
+      animation: glitch-1 2s infinite linear alternate-reverse;
+    }
+
+    .glitch-effect::after {
+      left: -2px;
+      text-shadow: 2px 0 #ff00ff;
+      animation: glitch-2 3s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-1 {
+      0% {
+        clip-path: inset(80% 0 0 0);
+      }
+      20% {
+        clip-path: inset(10% 0 80% 0);
+      }
+      40% {
+        clip-path: inset(40% 0 30% 0);
+      }
+      60% {
+        clip-path: inset(60% 0 10% 0);
+      }
+      80% {
+        clip-path: inset(20% 0 60% 0);
+      }
+      100% {
+        clip-path: inset(70% 0 10% 0);
+      }
+    }
+
+    @keyframes glitch-2 {
+      0% {
+        clip-path: inset(30% 0 50% 0);
+      }
+      20% {
+        clip-path: inset(80% 0 5% 0);
+      }
+      40% {
+        clip-path: inset(20% 0 60% 0);
+      }
+      60% {
+        clip-path: inset(50% 0 35% 0);
+      }
+      80% {
+        clip-path: inset(5% 0 70% 0);
+      }
+      100% {
+        clip-path: inset(40% 0 30% 0);
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+  <!-- Header/Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 py-3 bg-cyber-darker bg-opacity-80 backdrop-blur-md">
+    <div class="container mx-auto px-4 flex flex-wrap items-center justify-between">
+      <div class="flex items-center">
+        <div class="mr-3">
+          <i class="fas fa-microchip text-4xl neon-text"></i>
+        </div>
+        <h1 class="text-2xl md:text-3xl" id="logo-text">TechNeon</h1>
+      </div>
+      
+      <button id="mobile-menu-button" class="md:hidden text-white">
+        <i class="fas fa-bars text-2xl neon-text"></i>
+      </button>
+      
+      <nav id="nav-menu" class="hidden md:flex w-full md:w-auto mt-4 md:mt-0">
+        <ul class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 items-center">
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#electronics" class="nav-link">Electronics</a></li>
+          <li><a href="#upload" class="nav-link">Upload</a></li>
+          <li><a href="#order-form" class="nav-link">Order Form</a></li>
+          <li><a href="#location" class="nav-link">Location</a></li>
+          <li class="md:ml-6 mt-4 md:mt-0">
+            <button id="cart-button" class="neon-button flex items-center">
+              <i class="fas fa-shopping-cart mr-2"></i>
+              <span id="cart-count">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16" style="background-image: url('https://cdn.pixabay.com/photo/2022/02/17/22/29/neon-7019086_1280.jpg'); background-size: cover; background-position: center;">
+    <div class="absolute inset-0 bg-cyber-darker bg-opacity-70"></div>
+    <div class="container mx-auto px-4 z-10 text-center">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4 neon-text glitch-effect" data-text="TECH SOLUTIONS REIMAGINED">
+        TECH SOLUTIONS REIMAGINED
+      </h2>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+        Printing, Lamination, Electronics & Cyber Services at Annex Shopping Center
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#services" class="neon-button">Explore Services</a>
+        <a href="#order-form" class="neon-button neon-button-pink">Order Now</a>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-2xl neon-text"></i>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 px-4">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text-purple">Our Services</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Printing Services -->
+        <div class="service-card cyberpunk-card p-6 neon-border">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-print text-5xl neon-text"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Printing</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>B&W (per page)</span>
+              <span class="neon-text">KSh 5</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Color (per page)</span>
+              <span class="neon-text">KSh 20</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Photo A4</span>
+              <span class="neon-text">KSh 50</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Photo A3</span>
+              <span class="neon-text">KSh 100</span>
+            </li>
+          </ul>
+          <button class="neon-button w-full add-service" data-service="Printing">Add to Order</button>
+        </div>
+
+        <!-- Lamination Services -->
+        <div class="service-card cyberpunk-card p-6 neon-border-purple">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-id-card text-5xl neon-text-purple"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Lamination</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>A4 Size</span>
+              <span class="neon-text-purple">KSh 80</span>
+            </li>
+            <li class="flex justify-between">
+              <span>A3 Size</span>
+              <span class="neon-text-purple">KSh 150</span>
+            </li>
+            <li class="flex justify-between">
+              <span>ID Card</span>
+              <span class="neon-text-purple">KSh 50</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Certificate</span>
+              <span class="neon-text-purple">KSh 200</span>
+            </li>
+          </ul>
+          <button class="neon-button neon-button-purple w-full add-service" data-service="Lamination">Add to Order</button>
+        </div>
+
+        <!-- Photocopying -->
+        <div class="service-card cyberpunk-card p-6 neon-border-pink">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-copy text-5xl neon-text-pink"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Photocopying</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>B&W A4 (per page)</span>
+              <span class="neon-text-pink">KSh 3</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Color A4 (per page)</span>
+              <span class="neon-text-pink">KSh 15</span>
+            </li>
+            <li class="flex justify-between">
+              <span>B&W A3 (per page)</span>
+              <span class="neon-text-pink">KSh 10</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Color A3 (per page)</span>
+              <span class="neon-text-pink">KSh 40</span>
+            </li>
+          </ul>
+          <button class="neon-button neon-button-pink w-full add-service" data-service="Photocopying">Add to Order</button>
+        </div>
+
+        <!-- Cyber Services -->
+        <div class="service-card cyberpunk-card p-6 neon-border">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-laptop-code text-5xl neon-text"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Cyber Services</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>Internet (per hour)</span>
+              <span class="neon-text">KSh 60</span>
+            </li>
+            <li class="flex justify-between">
+              <span>CV/Resume Writing</span>
+              <span class="neon-text">KSh 300</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Online Applications</span>
+              <span class="neon-text">KSh 200</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Document Formatting</span>
+              <span class="neon-text">KSh 150</span>
+            </li>
+          </ul>
+          <button class="neon-button w-full add-service" data-service="Cyber Services">Add to Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Electronics Section -->
+  <section id="electronics" class="py-20 px-4 bg-cyber-dark bg-opacity-60">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text">Electronics</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Flash Drive -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2016/11/19/15/58/usb-stick-1840473_1280.jpg" alt="Flash Drive" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">USB Flash Drive</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>32GB Storage</span>
+              <span class="text-neon-blue font-bold">KSh 800</span>
+            </div>
+            <button class="neon-button w-full add-product" data-product="USB Flash Drive" data-price="800">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Headphones -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2018/09/17/14/27/headphones-3683983_1280.jpg" alt="Headphones" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Gaming Headphones</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Surround Sound</span>
+              <span class="text-neon-purple font-bold">KSh 1,500</span>
+            </div>
+            <button class="neon-button neon-button-purple w-full add-product" data-product="Gaming Headphones" data-price="1500">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Mouse -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2017/05/24/21/33/workplace-2341642_1280.jpg" alt="Mouse" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Wireless Mouse</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Ergonomic Design</span>
+              <span class="text-neon-pink font-bold">KSh 700</span>
+            </div>
+            <button class="neon-button neon-button-pink w-full add-product" data-product="Wireless Mouse" data-price="700">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Keyboard -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2019/12/11/15/12/keyboard-4688506_1280.jpg" alt="Keyboard" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">RGB Keyboard</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Mechanical Keys</span>
+              <span class="text-neon-blue font-bold">KSh 2,500</span>
+            </div>
+            <button class="neon-button w-full add-product" data-product="RGB Keyboard" data-price="2500">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Phone Charger -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2021/10/09/12/45/smartphone-6694087_1280.jpg" alt="Phone Charger" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Fast Charger</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Type-C, 30W</span>
+              <span class="text-neon-purple font-bold">KSh 900</span>
+            </div>
+            <button class="neon-button neon-button-purple w-full add-product" data-product="Fast Charger" data-price="900">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Memory Card -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2016/06/13/22/12/flash-drive-1455279_1280.jpg" alt="Memory Card" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Memory Card</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>64GB, Class 10</span>
+              <span class="text-neon-pink font-bold">KSh 850</span>
+            </div>
+            <button class="neon-button neon-button-pink w-full add-product" data-product="Memory Card" data-price="850">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Bluetooth Speaker -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2020/04/08/15/50/speaker-5017876_1280.jpg" alt="Bluetooth Speaker" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Bluetooth Speaker</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Waterproof, 10W</span>
+              <span class="text-neon-blue font-bold">KSh 1,800</span>
+            </div>
+            <button class="neon-button w-full add-product" data-product="Bluetooth Speaker" data-price="1800">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Phone Case -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2018/01/08/02/34/technology-3068617_1280.jpg" alt="Phone Case" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Phone Case</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Various Models</span>
+              <span class="text-neon-purple font-bold">KSh 500</span>
+            </div>
+            <button class="neon-button neon-button-purple w-full add-product" data-product="Phone Case" data-price="500">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload Section -->
+  <section id="upload" class="py-20 px-4">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text-pink">Upload Files for Printing</h2>
+      
+      <div class="max-w-3xl mx-auto">
+        <div id="upload-zone" class="upload-zone p-10 flex flex-col items-center justify-center cursor-pointer h-64">
+          <i class="fas fa-cloud-upload-alt text-5xl mb-4 neon-text-pink"></i>
+          <p class="text-xl mb-2">Drag & drop files here</p>
+          <p class="text-sm mb-4">or click to select files</p>
+          <p class="text-xs text-gray-400">Supported formats: PDF, JPG, PNG, DOCX</p>
+          <input type="file" id="file-input" class="hidden" multiple>
+        </div>
+
+        <div id="uploaded-files" class="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- Uploaded files will appear here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Form Section -->
+  <section id="order-form" class="py-20 px-4 bg-cyber-dark bg-opacity-60">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text">Complete Your Order</h2>
+      
+      <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Order Summary -->
+        <div class="cyberpunk-card p-6 neon-border">
+          <h3 class="text-xl font-bold mb-4 neon-text">Order Summary</h3>
+          
+          <div id="cart-items" class="mb-6 space-y-3 max-h-64 overflow-y-auto">
+            <!-- Cart items will appear here -->
+            <div class="text-center text-gray-400 py-6">
+              Your cart is empty
+            </div>
+          </div>
+          
+          <div class="border-t border-gray-700 pt-4 mt-4">
+            <div class="flex justify-between font-bold">
+              <span>Total:</span>
+              <span id="cart-total" class="neon-text">KSh 0</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Customer Details -->
+        <div class="cyberpunk-card p-6 neon-border-purple">
+          <h3 class="text-xl font-bold mb-4 neon-text-purple">Customer Details</h3>
+          
+          <form id="order-form-element">
+            <div class="mb-4">
+              <label for="name" class="block mb-2">Full Name</label>
+              <input type="text" id="name" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="email" class="block mb-2">Email Address</label>
+              <input type="email" id="email" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="phone" class="block mb-2">Phone Number</label>
+              <input type="tel" id="phone" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="mb-6">
+              <label for="pickup-time" class="block mb-2">Preferred Pickup Time</label>
+              <input type="datetime-local" id="pickup-time" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="text-center">
+              <button type="submit" class="neon-button neon-button-purple px-8 py-3">Submit Order</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location" class="py-20 px-4">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text">Find Us</h2>
+      
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="cyberpunk-card p-6 neon-border-pink">
+          <h3 class="text-xl font-bold mb-4 neon-text-pink">Location Details</h3>
+          
+          <div class="space-y-4 mb-6">
+            <div class="flex items-start">
+              <i class="fas fa-map-marker-alt text-neon-pink mt-1 mr-4"></i>
+              <p>Annex Shopping Center, Opposite Freshmart, <br>School of Law</p>
+            </div>
+            
+            <div class="flex items-start">
+              <i class="fas fa-phone text-neon-pink mt-1 mr-4"></i>
+              <p>+254 712 345 678</p>
+            </div>
+            
+            <div class="flex items-start">
+              <i class="fas fa-envelope text-neon-pink mt-1 mr-4"></i>
+              <p>info@techneon.co.ke</p>
+            </div>
+            
+            <div class="flex items-start">
+              <i class="fas fa-clock text-neon-pink mt-1 mr-4"></i>
+              <p>
+                Monday - Friday: 8:00 AM - 7:00 PM<br>
+                Saturday: 9:00 AM - 5:00 PM<br>
+                Sunday: Closed
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex justify-center space-x-4">
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="h-96 relative overflow-hidden neon-border">
+          <!-- This is an example map embedding. Would need to be updated with real coordinates -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8183839484476!2d36.81663511475529!3d-1.280810135969052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d58e072319%3A0xf2f8e750118c278!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1617182010229!5m2!1sen!2sus" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-cyber-darker py-10 px-4">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 neon-text">TechNeon</h3>
+          <p class="mb-4">Your one-stop shop for all technology and printing needs at Annex Shopping Center.</p>
+          <div class="flex space-x-4">
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4 neon-text-purple">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="#services" class="text-white hover:text-neon-purple transition">Services</a></li>
+            <li><a href="#electronics" class="text-white hover:text-neon-purple transition">Electronics</a></li>
+            <li><a href="#upload" class="text-white hover:text-neon-purple transition">Upload Files</a></li>
+            <li><a href="#order-form" class="text-white hover:text-neon-purple transition">Order Form</a></li>
+            <li><a href="#location" class="text-white hover:text-neon-purple transition">Find Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4 neon-text-pink">Contact Info</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-neon-pink mt-1 mr-3"></i>
+              <span>Annex Shopping Center, Opposite Freshmart</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-phone text-neon-pink mt-1 mr-3"></i>
+              <span>+254 712 345 678</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-envelope text-neon-pink mt-1 mr-3"></i>
+              <span>info@techneon.co.ke</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-6 text-center">
+        <p>&copy; 2025 TechNeon Cyber Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-75" id="cart-modal-backdrop"></div>
+    <div class="relative bg-cyber-dark neon-border p-6 max-w-lg w-full max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold neon-text">Your Cart</h3>
+        <button id="close-cart" class="text-white hover:text-neon-blue">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <div id="cart-modal-items" class="space-y-4 mb-6">
+        <!-- Cart items will appear here -->
+        <div class="text-center text-gray-400 py-6">
+          Your cart is empty
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-4">
+        <div class="flex justify-between font-bold mb-4">
+          <span>Total:</span>
+          <span id="cart-modal-total" class="neon-text">KSh 0</span>
+        </div>
+        
+        <div class="flex justify-between space-x-4">
+          <button id="clear-cart" class="neon-button-pink px-4 py-2">Clear Cart</button>
+          <a href="#order-form" id="checkout-btn" class="neon-button px-6 py-2 text-center">Checkout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-75"></div>
+    <div class="relative bg-cyber-dark neon-border p-6 max-w-md w-full">
+      <div class="text-center">
+        <div class="mb-4">
+          <i class="fas fa-check-circle text-6xl neon-text"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 neon-text">Order Submitted Successfully!</h3>
+        <p class="mb-6">Thank you for your order. We'll contact you shortly to confirm the details.</p>
+        <button id="close-success" class="neon-button px-6 py-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="app-script">
+    // Initialize the cart from localStorage or create a new one
+    let cart = JSON.parse(localStorage.getItem('techneonCart')) || [];
+    
+    // Update cart count badge
+    function updateCartCount() {
+      const count = cart.length;
+      document.getElementById('cart-count').textContent = count;
+    }
+    
+    // Update cart display in the order form and modal
+    function updateCartDisplay() {
+      const cartItemsElement = document.getElementById('cart-items');
+      const cartModalItemsElement = document.getElementById('cart-modal-items');
+      const cartTotalElement = document.getElementById('cart-total');
+      const cartModalTotalElement = document.getElementById('cart-modal-total');
+      
+      // Clear previous content
+      cartItemsElement.innerHTML = '';
+      cartModalItemsElement.innerHTML = '';
+      
+      // If cart is empty, show message
+      if (cart.length === 0) {
+        cartItemsElement.innerHTML = '<div class="text-center text-gray-400 py-6">Your cart is empty</div>';
+        cartModalItemsElement.innerHTML = '<div class="text-center text-gray-400 py-6">Your cart is empty</div>';
+        cartTotalElement.textContent = 'KSh 0';
+        cartModalTotalElement.textContent = 'KSh 0';
+        return;
+      }
+      
+      // Calculate total
+      let total = 0;
+      
+      // Add each item to the cart display
+      cart.forEach((item, index) => {
+        total += parseInt(item.price);
+        
+        // Create item element for order form
+        const itemElement = document.createElement('div');
+        itemElement.className = 'flex justify-between items-center';
+        itemElement.innerHTML = `
+          <div>
+            <p class="font-medium">${item.name}</p>
+            <p class="text-sm text-gray-400">${item.type}</p>
+          </div>
+          <div class="flex items-center">
+            <span class="mr-4">KSh ${item.price}</span>
+            <button class="remove-item text-red-500 hover:text-red-300" data-index="${index}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        cartItemsElement.appendChild(itemElement);
+        
+        // Create item element for modal
+        const modalItemElement = document.createElement('div');
+        modalItemElement.className = 'flex justify-between items-center';
+        modalItemElement.innerHTML = `
+          <div>
+            <p class="font-medium">${item.name}</p>
+            <p class="text-sm text-gray-400">${item.type}</p>
+          </div>
+          <div class="flex items-center">
+            <span class="mr-4">KSh ${item.price}</span>
+            <button class="remove-item-modal text-red-500 hover:text-red-300" data-index="${index}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        cartModalItemsElement.appendChild(modalItemElement);
+      });
+      
+      // Update totals
+      cartTotalElement.textContent = `KSh ${total}`;
+      cartModalTotalElement.textContent = `KSh ${total}`;
+      
+      // Add event listeners to remove buttons
+      document.querySelectorAll('.remove-item').forEach(button => {
+        button.addEventListener('click', function() {
+          const index = parseInt(this.getAttribute('data-index'));
+          removeCartItem(index);
+        });
+      });
+      
+      document.querySelectorAll('.remove-item-modal').forEach(button => {
+        button.addEventListener('click', function() {
+          const index = parseInt(this.getAttribute('data-index'));
+          removeCartItem(index);
+        });
+      });
+    }
+    
+    // Remove an item from the cart
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartCount();
+      updateCartDisplay();
+    }
+    
+    // Save cart to localStorage
+    function saveCart() {
+      localStorage.setItem('techneonCart', JSON.stringify(cart));
+    }
+    
+    // Add service to cart
+    function addServiceToCart(serviceName) {
+      cart.push({
+        name: serviceName,
+        type: 'Service',
+        price: getServicePrice(serviceName)
+      });
+      saveCart();
+      updateCartCount();
+      updateCartDisplay();
+      
+      // Show notification
+      Toastify({
+        text: `${serviceName} added to your order`,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "linear-gradient(to right, #00f3ff, #bf00ff)",
+        stopOnFocus: true
+      }).showToast();
+    }
+    
+    // Add product to cart
+    function addProductToCart(productName, price) {
+      cart.push({
+        name: productName,
+        type: 'Product',
+        price: price
+      });
+      saveCart();
+      updateCartCount();
+      updateCartDisplay();
+      
+      // Show notification
+      Toastify({
+        text: `${productName} added to your cart`,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "linear-gradient(to right, #bf00ff, #ff00ff)",
+        stopOnFocus: true
+      }).showToast();
+    }
+    
+    // Get service price (dummy implementation)
+    function getServicePrice(serviceName) {
+      const prices = {
+        'Printing': 20,
+        'Lamination': 80,
+        'Photocopying': 5,
+        'Cyber Services': 100
+      };
+      return prices[serviceName] || 50;
+    }
+    
+    // File upload handling
+    function handleFileUpload(files) {
+      const uploadedFilesContainer = document.getElementById('uploaded-files');
+      uploadedFilesContainer.innerHTML = '';
+      
+      Array.from(files).forEach(file => {
+        // Create thumbnail container
+        const thumbnailContainer = document.createElement('div');
+        thumbnailContainer.className = 'cyberpunk-card p-4 neon-border flex flex-col items-center';
+        
+        // File icon based on extension
+        const extension = file.name.split('.').pop().toLowerCase();
+        let iconClass;
+        
+        switch(extension) {
+          case 'pdf':
+            iconClass = 'fa-file-pdf';
+            break;
+          case 'jpg':
+          case 'jpeg':
+          case 'png':
+            iconClass = 'fa-file-image';
+            break;
+          case 'doc':
+          case 'docx':
+            iconClass = 'fa-file-word';
+            break;
+          default:
+            iconClass = 'fa-file';
+        }
+        
+        // Create icon and filename elements
+        const icon = document.createElement('i');
+        icon.className = `fas ${iconClass} text-4xl mb-2 neon-text`;
+        
+        const fileName = document.createElement('p');
+        fileName.className = 'text-sm text-center truncate w-full';
+        fileName.textContent = file.name;
+        
+        const fileSize = document.createElement('p');
+        fileSize.className = 'text-xs text-gray-400';
+        fileSize.textContent = formatFileSize(file.size);
+        
+        // Add to container
+        thumbnailContainer.appendChild(icon);
+        thumbnailContainer.appendChild(fileName);
+        thumbnailContainer.appendChild(fileSize);
+        uploadedFilesContainer.appendChild(thumbnailContainer);
+      });
+      
+      // Show notification
+      Toastify({
+        text: `${files.length} file(s) ready for printing`,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "linear-gradient(to right, #ff00ff, #00f3ff)",
+        stopOnFocus: true
+      }).showToast();
+      
+      // Automatically add printing service to cart
+      if (files.length > 0) {
+        addServiceToCart('Printing');
+      }
+    }
+    
+    // Format file size
+    function formatFileSize(bytes) {
+      if (bytes < 1024) {
+        return bytes + ' bytes';
+      } else if (bytes < 1048576) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+      } else {
+        return (bytes / 1048576).toFixed(1) + ' MB';
+      }
+    }
+    
+    // DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize
+      updateCartCount();
+      updateCartDisplay();
+      
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const navMenu = document.getElementById('nav-menu');
+      
+      mobileMenuButton.addEventListener('click', function() {
+        navMenu.classList.toggle('hidden');
+      });
+      
+      // Add service to cart
+      document.querySelectorAll('.add-service').forEach(button => {
+        button.addEventListener('click', function() {
+          const service = this.getAttribute('data-service');
+          addServiceToCart(service);
+        });
+      });
+      
+      // Add product to cart
+      document.querySelectorAll('.add-product').forEach(button => {
+        button.addEventListener('click', function() {
+          const product = this.getAttribute('data-product');
+          const price = this.getAttribute('data-price');
+          addProductToCart(product, price);
+        });
+      });
+      
+      // File upload zone
+      const uploadZone = document.getElementById('upload-zone');
+      const fileInput = document.getElementById('file-input');
+      
+      uploadZone.addEventListener('click', function() {
+        fileInput.click();
+      });
+      
+      fileInput.addEventListener('change', function() {
+        handleFileUpload(this.files);
+      });
+      
+      // Drag and drop
+      uploadZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadZone.classList.add('dragover');
+      });
+      
+      uploadZone.addEventListener('dragleave', function() {
+        uploadZone.classList.remove('dragover');
+      });
+      
+      uploadZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        handleFileUpload(e.dataTransfer.files);
+      });
+      
+      // Cart modal
+      const cartButton = document.getElementById('cart-button');
+      const cartModal = document.getElementById('cart-modal');
+      const closeCartButton = document.getElementById('close-cart');
+      const cartModalBackdrop = document.getElementById('cart-modal-backdrop');
+      
+      cartButton.addEventListener('click', function() {
+        cartModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeCartButton.addEventListener('click', function() {
+        cartModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      cartModalBackdrop.addEventListener('click', function() {
+        cartModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Clear cart
+      document.getElementById('clear-cart').addEventListener('click', function() {
+        cart = [];
+        saveCart();
+        updateCartCount();
+        updateCartDisplay();
+        
+        // Show notification
+        Toastify({
+          text: "Cart cleared",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          backgroundColor: "linear-gradient(to right, #ff0000, #ff5500)",
+          stopOnFocus: true
+        }).showToast();
+      });
+      
+      // Order form submission
+      document.getElementById('order-form-element').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (cart.length === 0) {
+          // Show notification
+          Toastify({
+            text: "Your cart is empty. Please add items before submitting.",
+            duration: 3000,
+            gravity: "top",
+            position: "right",
+            backgroundColor: "linear-gradient(to right, #ff0000, #ff5500)",
+            stopOnFocus: true
+          }).showToast();
+          return;
+        }
+        
+        // Show success modal
+        document.getElementById('success-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // Clear cart
+        cart = [];
+        saveCart();
+        updateCartCount();
+        updateCartDisplay();
+        
+        // Reset form
+        this.reset();
+      });
+      
+      // Close success modal
+      document.getElementById('close-success').addEventListener('click', function() {
+        document.getElementById('success-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Scroll effects
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            window.scrollTo({
+              top: target.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+          
+          // Close mobile menu if open
+          navMenu.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechNeon Cyber Shop | Printing, Lamination, Electronics & More</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'neon-blue': '#00f3ff',
+            'neon-purple': '#bf00ff',
+            'neon-pink': '#ff00ff',
+            'cyber-dark': '#0a0a16',
+            'cyber-darker': '#050508',
+          },
+          fontFamily: {
+            cyber: ['Orbitron', 'sans-serif'],
+          },
+          animation: {
+            'neon-pulse': 'neonPulse 2s infinite',
+          },
+          keyframes: {
+            neonPulse: {
+              '0%, 100%': { textShadow: '0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #00f3ff, 0 0 80px #00f3ff, 0 0 90px #00f3ff, 0 0 100px #00f3ff, 0 0 150px #00f3ff' },
+              '50%': { textShadow: '0 0 4px #fff, 0 0 10px #fff, 0 0 18px #fff, 0 0 30px #00f3ff, 0 0 60px #00f3ff, 0 0 70px #00f3ff, 0 0 80px #00f3ff, 0 0 100px #00f3ff' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style id="app-style">
+    body {
+      background-color: #0a0a16;
+      background-image: 
+        linear-gradient(rgba(10, 10, 22, 0.97), rgba(10, 10, 22, 0.97)),
+        url('https://cdn.pixabay.com/photo/2017/01/18/10/43/crowd-1989584_1280.png');
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .neon-text {
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f3ff, 0 0 20px #00f3ff, 0 0 25px #00f3ff, 0 0 30px #00f3ff, 0 0 35px #00f3ff;
+    }
+
+    .neon-text-purple {
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #bf00ff, 0 0 20px #bf00ff, 0 0 25px #bf00ff, 0 0 30px #bf00ff, 0 0 35px #bf00ff;
+    }
+    
+    .neon-text-pink {
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00ff, 0 0 20px #ff00ff, 0 0 25px #ff00ff, 0 0 30px #ff00ff, 0 0 35px #ff00ff;
+    }
+
+    .neon-border {
+      border: 2px solid #00f3ff;
+      box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.5);
+    }
+
+    .neon-border-purple {
+      border: 2px solid #bf00ff;
+      box-shadow: 0 0 10px #bf00ff, 0 0 20px rgba(191, 0, 255, 0.5);
+    }
+
+    .neon-border-pink {
+      border: 2px solid #ff00ff;
+      box-shadow: 0 0 10px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+
+    .neon-button {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 0.25rem;
+      background-color: transparent;
+      border: 2px solid #00f3ff;
+      box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.5);
+    }
+
+    .neon-button:hover, .neon-button:focus {
+      color: #0a0a16;
+      background-color: #00f3ff;
+      box-shadow: 0 0 15px #00f3ff, 0 0 30px rgba(0, 243, 255, 0.8);
+    }
+
+    .neon-button-purple {
+      border: 2px solid #bf00ff;
+      box-shadow: 0 0 10px #bf00ff, 0 0 20px rgba(191, 0, 255, 0.5);
+    }
+
+    .neon-button-purple:hover, .neon-button-purple:focus {
+      background-color: #bf00ff;
+      box-shadow: 0 0 15px #bf00ff, 0 0 30px rgba(191, 0, 255, 0.8);
+    }
+
+    .neon-button-pink {
+      border: 2px solid #ff00ff;
+      box-shadow: 0 0 10px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+
+    .neon-button-pink:hover, .neon-button-pink:focus {
+      background-color: #ff00ff;
+      box-shadow: 0 0 15px #ff00ff, 0 0 30px rgba(255, 0, 255, 0.8);
+    }
+
+    .cyberpunk-card {
+      background: linear-gradient(145deg, rgba(10, 10, 22, 0.9), rgba(5, 5, 8, 0.95));
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+    }
+    
+    .cyberpunk-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .upload-zone {
+      background: rgba(10, 10, 22, 0.5);
+      border: 2px dashed #00f3ff;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      background: rgba(0, 243, 255, 0.1);
+      border-color: #00f3ff;
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+    }
+
+    .nav-link {
+      position: relative;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #00f3ff;
+      transform: scaleX(0);
+      transform-origin: bottom right;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 5px #00f3ff, 0 0 10px rgba(0, 243, 255, 0.5);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    .nav-link:hover {
+      color: #00f3ff;
+      text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+    }
+
+    #logo-text {
+      background: linear-gradient(to right, #00f3ff, #bf00ff, #ff00ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonPulse 2s infinite;
+      font-weight: 800;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        text-shadow: 0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #00f3ff, 0 0 80px #00f3ff, 0 0 90px #00f3ff, 0 0 100px #00f3ff, 0 0 150px #00f3ff;
+      }
+      50% {
+        text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 18px #fff, 0 0 30px #00f3ff, 0 0 60px #00f3ff, 0 0 70px #00f3ff, 0 0 80px #00f3ff, 0 0 100px #00f3ff;
+      }
+    }
+
+    .service-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .product-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+    
+    .glitch-effect {
+      position: relative;
+    }
+
+    .glitch-effect::before, .glitch-effect::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      color: white;
+    }
+
+    .glitch-effect::before {
+      left: 2px;
+      text-shadow: -2px 0 #00f3ff;
+      animation: glitch-1 2s infinite linear alternate-reverse;
+    }
+
+    .glitch-effect::after {
+      left: -2px;
+      text-shadow: 2px 0 #ff00ff;
+      animation: glitch-2 3s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-1 {
+      0% {
+        clip-path: inset(80% 0 0 0);
+      }
+      20% {
+        clip-path: inset(10% 0 80% 0);
+      }
+      40% {
+        clip-path: inset(40% 0 30% 0);
+      }
+      60% {
+        clip-path: inset(60% 0 10% 0);
+      }
+      80% {
+        clip-path: inset(20% 0 60% 0);
+      }
+      100% {
+        clip-path: inset(70% 0 10% 0);
+      }
+    }
+
+    @keyframes glitch-2 {
+      0% {
+        clip-path: inset(30% 0 50% 0);
+      }
+      20% {
+        clip-path: inset(80% 0 5% 0);
+      }
+      40% {
+        clip-path: inset(20% 0 60% 0);
+      }
+      60% {
+        clip-path: inset(50% 0 35% 0);
+      }
+      80% {
+        clip-path: inset(5% 0 70% 0);
+      }
+      100% {
+        clip-path: inset(40% 0 30% 0);
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+  <!-- Header/Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 py-3 bg-cyber-darker bg-opacity-80 backdrop-blur-md">
+    <div class="container mx-auto px-4 flex flex-wrap items-center justify-between">
+      <div class="flex items-center">
+        <div class="mr-3">
+          <i class="fas fa-microchip text-4xl neon-text"></i>
+        </div>
+        <h1 class="text-2xl md:text-3xl" id="logo-text">TechNeon</h1>
+      </div>
+      
+      <button id="mobile-menu-button" class="md:hidden text-white">
+        <i class="fas fa-bars text-2xl neon-text"></i>
+      </button>
+      
+      <nav id="nav-menu" class="hidden md:flex w-full md:w-auto mt-4 md:mt-0">
+        <ul class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 items-center">
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#electronics" class="nav-link">Electronics</a></li>
+          <li><a href="#upload" class="nav-link">Upload</a></li>
+          <li><a href="#order-form" class="nav-link">Order Form</a></li>
+          <li><a href="#location" class="nav-link">Location</a></li>
+          <li class="md:ml-6 mt-4 md:mt-0">
+            <button id="cart-button" class="neon-button flex items-center">
+              <i class="fas fa-shopping-cart mr-2"></i>
+              <span id="cart-count">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16" style="background-image: url('https://cdn.pixabay.com/photo/2022/02/17/22/29/neon-7019086_1280.jpg'); background-size: cover; background-position: center;">
+    <div class="absolute inset-0 bg-cyber-darker bg-opacity-70"></div>
+    <div class="container mx-auto px-4 z-10 text-center">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4 neon-text glitch-effect" data-text="TECH SOLUTIONS REIMAGINED">
+        TECH SOLUTIONS REIMAGINED
+      </h2>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+        Printing, Lamination, Electronics & Cyber Services at Annex Shopping Center
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#services" class="neon-button">Explore Services</a>
+        <a href="#order-form" class="neon-button neon-button-pink">Order Now</a>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-2xl neon-text"></i>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 px-4">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text-purple">Our Services</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Printing Services -->
+        <div class="service-card cyberpunk-card p-6 neon-border">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-print text-5xl neon-text"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Printing</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>B&W (per page)</span>
+              <span class="neon-text">KSh 5</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Color (per page)</span>
+              <span class="neon-text">KSh 20</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Photo A4</span>
+              <span class="neon-text">KSh 50</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Photo A3</span>
+              <span class="neon-text">KSh 100</span>
+            </li>
+          </ul>
+          <button class="neon-button w-full add-service" data-service="Printing">Add to Order</button>
+        </div>
+
+        <!-- Lamination Services -->
+        <div class="service-card cyberpunk-card p-6 neon-border-purple">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-id-card text-5xl neon-text-purple"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Lamination</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>A4 Size</span>
+              <span class="neon-text-purple">KSh 80</span>
+            </li>
+            <li class="flex justify-between">
+              <span>A3 Size</span>
+              <span class="neon-text-purple">KSh 150</span>
+            </li>
+            <li class="flex justify-between">
+              <span>ID Card</span>
+              <span class="neon-text-purple">KSh 50</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Certificate</span>
+              <span class="neon-text-purple">KSh 200</span>
+            </li>
+          </ul>
+          <button class="neon-button neon-button-purple w-full add-service" data-service="Lamination">Add to Order</button>
+        </div>
+
+        <!-- Photocopying -->
+        <div class="service-card cyberpunk-card p-6 neon-border-pink">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-copy text-5xl neon-text-pink"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Photocopying</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>B&W A4 (per page)</span>
+              <span class="neon-text-pink">KSh 3</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Color A4 (per page)</span>
+              <span class="neon-text-pink">KSh 15</span>
+            </li>
+            <li class="flex justify-between">
+              <span>B&W A3 (per page)</span>
+              <span class="neon-text-pink">KSh 10</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Color A3 (per page)</span>
+              <span class="neon-text-pink">KSh 40</span>
+            </li>
+          </ul>
+          <button class="neon-button neon-button-pink w-full add-service" data-service="Photocopying">Add to Order</button>
+        </div>
+
+        <!-- Cyber Services -->
+        <div class="service-card cyberpunk-card p-6 neon-border">
+          <div class="flex justify-center mb-4">
+            <i class="fas fa-laptop-code text-5xl neon-text"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-center">Cyber Services</h3>
+          <ul class="space-y-2 mb-4">
+            <li class="flex justify-between">
+              <span>Internet (per hour)</span>
+              <span class="neon-text">KSh 60</span>
+            </li>
+            <li class="flex justify-between">
+              <span>CV/Resume Writing</span>
+              <span class="neon-text">KSh 300</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Online Applications</span>
+              <span class="neon-text">KSh 200</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Document Formatting</span>
+              <span class="neon-text">KSh 150</span>
+            </li>
+          </ul>
+          <button class="neon-button w-full add-service" data-service="Cyber Services">Add to Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Electronics Section -->
+  <section id="electronics" class="py-20 px-4 bg-cyber-dark bg-opacity-60">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text">Electronics</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Flash Drive -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2016/11/19/15/58/usb-stick-1840473_1280.jpg" alt="Flash Drive" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">USB Flash Drive</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>32GB Storage</span>
+              <span class="text-neon-blue font-bold">KSh 800</span>
+            </div>
+            <button class="neon-button w-full add-product" data-product="USB Flash Drive" data-price="800">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Headphones -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2018/09/17/14/27/headphones-3683983_1280.jpg" alt="Headphones" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Gaming Headphones</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Surround Sound</span>
+              <span class="text-neon-purple font-bold">KSh 1,500</span>
+            </div>
+            <button class="neon-button neon-button-purple w-full add-product" data-product="Gaming Headphones" data-price="1500">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Mouse -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2017/05/24/21/33/workplace-2341642_1280.jpg" alt="Mouse" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Wireless Mouse</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Ergonomic Design</span>
+              <span class="text-neon-pink font-bold">KSh 700</span>
+            </div>
+            <button class="neon-button neon-button-pink w-full add-product" data-product="Wireless Mouse" data-price="700">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Keyboard -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2019/12/11/15/12/keyboard-4688506_1280.jpg" alt="Keyboard" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">RGB Keyboard</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Mechanical Keys</span>
+              <span class="text-neon-blue font-bold">KSh 2,500</span>
+            </div>
+            <button class="neon-button w-full add-product" data-product="RGB Keyboard" data-price="2500">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Phone Charger -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2021/10/09/12/45/smartphone-6694087_1280.jpg" alt="Phone Charger" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Fast Charger</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Type-C, 30W</span>
+              <span class="text-neon-purple font-bold">KSh 900</span>
+            </div>
+            <button class="neon-button neon-button-purple w-full add-product" data-product="Fast Charger" data-price="900">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Memory Card -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2016/06/13/22/12/flash-drive-1455279_1280.jpg" alt="Memory Card" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Memory Card</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>64GB, Class 10</span>
+              <span class="text-neon-pink font-bold">KSh 850</span>
+            </div>
+            <button class="neon-button neon-button-pink w-full add-product" data-product="Memory Card" data-price="850">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Bluetooth Speaker -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2020/04/08/15/50/speaker-5017876_1280.jpg" alt="Bluetooth Speaker" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Bluetooth Speaker</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Waterproof, 10W</span>
+              <span class="text-neon-blue font-bold">KSh 1,800</span>
+            </div>
+            <button class="neon-button w-full add-product" data-product="Bluetooth Speaker" data-price="1800">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Phone Case -->
+        <div class="product-card cyberpunk-card overflow-hidden">
+          <div class="h-48 overflow-hidden">
+            <img src="https://cdn.pixabay.com/photo/2018/01/08/02/34/technology-3068617_1280.jpg" alt="Phone Case" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-bold mb-2">Phone Case</h3>
+            <div class="flex justify-between items-center mb-4">
+              <span>Various Models</span>
+              <span class="text-neon-purple font-bold">KSh 500</span>
+            </div>
+            <button class="neon-button neon-button-purple w-full add-product" data-product="Phone Case" data-price="500">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload Section -->
+  <section id="upload" class="py-20 px-4">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text-pink">Upload Files for Printing</h2>
+      
+      <div class="max-w-3xl mx-auto">
+        <div id="upload-zone" class="upload-zone p-10 flex flex-col items-center justify-center cursor-pointer h-64">
+          <i class="fas fa-cloud-upload-alt text-5xl mb-4 neon-text-pink"></i>
+          <p class="text-xl mb-2">Drag & drop files here</p>
+          <p class="text-sm mb-4">or click to select files</p>
+          <p class="text-xs text-gray-400">Supported formats: PDF, JPG, PNG, DOCX</p>
+          <input type="file" id="file-input" class="hidden" multiple>
+        </div>
+
+        <div id="uploaded-files" class="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- Uploaded files will appear here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Form Section -->
+  <section id="order-form" class="py-20 px-4 bg-cyber-dark bg-opacity-60">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text">Complete Your Order</h2>
+      
+      <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Order Summary -->
+        <div class="cyberpunk-card p-6 neon-border">
+          <h3 class="text-xl font-bold mb-4 neon-text">Order Summary</h3>
+          
+          <div id="cart-items" class="mb-6 space-y-3 max-h-64 overflow-y-auto">
+            <!-- Cart items will appear here -->
+            <div class="text-center text-gray-400 py-6">
+              Your cart is empty
+            </div>
+          </div>
+          
+          <div class="border-t border-gray-700 pt-4 mt-4">
+            <div class="flex justify-between font-bold">
+              <span>Total:</span>
+              <span id="cart-total" class="neon-text">KSh 0</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Customer Details -->
+        <div class="cyberpunk-card p-6 neon-border-purple">
+          <h3 class="text-xl font-bold mb-4 neon-text-purple">Customer Details</h3>
+          
+          <form id="order-form-element">
+            <div class="mb-4">
+              <label for="name" class="block mb-2">Full Name</label>
+              <input type="text" id="name" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="email" class="block mb-2">Email Address</label>
+              <input type="email" id="email" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="phone" class="block mb-2">Phone Number</label>
+              <input type="tel" id="phone" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="mb-6">
+              <label for="pickup-time" class="block mb-2">Preferred Pickup Time</label>
+              <input type="datetime-local" id="pickup-time" class="w-full p-3 bg-cyber-darker border border-gray-700 rounded focus:outline-none focus:border-neon-purple" required>
+            </div>
+            
+            <div class="text-center">
+              <button type="submit" class="neon-button neon-button-purple px-8 py-3">Submit Order</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location" class="py-20 px-4">
+    <div class="container mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center neon-text">Find Us</h2>
+      
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="cyberpunk-card p-6 neon-border-pink">
+          <h3 class="text-xl font-bold mb-4 neon-text-pink">Location Details</h3>
+          
+          <div class="space-y-4 mb-6">
+            <div class="flex items-start">
+              <i class="fas fa-map-marker-alt text-neon-pink mt-1 mr-4"></i>
+              <p>Annex Shopping Center, Opposite Freshmart, <br>School of Law</p>
+            </div>
+            
+            <div class="flex items-start">
+              <i class="fas fa-phone text-neon-pink mt-1 mr-4"></i>
+              <p>+254 712 345 678</p>
+            </div>
+            
+            <div class="flex items-start">
+              <i class="fas fa-envelope text-neon-pink mt-1 mr-4"></i>
+              <p>info@techneon.co.ke</p>
+            </div>
+            
+            <div class="flex items-start">
+              <i class="fas fa-clock text-neon-pink mt-1 mr-4"></i>
+              <p>
+                Monday - Friday: 8:00 AM - 7:00 PM<br>
+                Saturday: 9:00 AM - 5:00 PM<br>
+                Sunday: Closed
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex justify-center space-x-4">
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-2xl text-white hover:text-neon-pink transition">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="h-96 relative overflow-hidden neon-border">
+          <!-- This is an example map embedding. Would need to be updated with real coordinates -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8183839484476!2d36.81663511475529!3d-1.280810135969052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d58e072319%3A0xf2f8e750118c278!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1617182010229!5m2!1sen!2sus" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-cyber-darker py-10 px-4">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 neon-text">TechNeon</h3>
+          <p class="mb-4">Your one-stop shop for all technology and printing needs at Annex Shopping Center.</p>
+          <div class="flex space-x-4">
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-neon-blue transition">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4 neon-text-purple">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="#services" class="text-white hover:text-neon-purple transition">Services</a></li>
+            <li><a href="#electronics" class="text-white hover:text-neon-purple transition">Electronics</a></li>
+            <li><a href="#upload" class="text-white hover:text-neon-purple transition">Upload Files</a></li>
+            <li><a href="#order-form" class="text-white hover:text-neon-purple transition">Order Form</a></li>
+            <li><a href="#location" class="text-white hover:text-neon-purple transition">Find Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4 neon-text-pink">Contact Info</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-neon-pink mt-1 mr-3"></i>
+              <span>Annex Shopping Center, Opposite Freshmart</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-phone text-neon-pink mt-1 mr-3"></i>
+              <span>+254 712 345 678</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-envelope text-neon-pink mt-1 mr-3"></i>
+              <span>info@techneon.co.ke</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-6 text-center">
+        <p>&copy; 2025 TechNeon Cyber Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-75" id="cart-modal-backdrop"></div>
+    <div class="relative bg-cyber-dark neon-border p-6 max-w-lg w-full max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold neon-text">Your Cart</h3>
+        <button id="close-cart" class="text-white hover:text-neon-blue">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <div id="cart-modal-items" class="space-y-4 mb-6">
+        <!-- Cart items will appear here -->
+        <div class="text-center text-gray-400 py-6">
+          Your cart is empty
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-4">
+        <div class="flex justify-between font-bold mb-4">
+          <span>Total:</span>
+          <span id="cart-modal-total" class="neon-text">KSh 0</span>
+        </div>
+        
+        <div class="flex justify-between space-x-4">
+          <button id="clear-cart" class="neon-button-pink px-4 py-2">Clear Cart</button>
+          <a href="#order-form" id="checkout-btn" class="neon-button px-6 py-2 text-center">Checkout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-75"></div>
+    <div class="relative bg-cyber-dark neon-border p-6 max-w-md w-full">
+      <div class="text-center">
+        <div class="mb-4">
+          <i class="fas fa-check-circle text-6xl neon-text"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 neon-text">Order Submitted Successfully!</h3>
+        <p class="mb-6">Thank you for your order. We'll contact you shortly to confirm the details.</p>
+        <button id="close-success" class="neon-button px-6 py-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="app-script">
+    // Initialize the cart from localStorage or create a new one
+    let cart = JSON.parse(localStorage.getItem('techneonCart')) || [];
+    
+    // Update cart count badge
+    function updateCartCount() {
+      const count = cart.length;
+      document.getElementById('cart-count').textContent = count;
+    }
+    
+    // Update cart display in the order form and modal
+    function updateCartDisplay() {
+      const cartItemsElement = document.getElementById('cart-items');
+      const cartModalItemsElement = document.getElementById('cart-modal-items');
+      const cartTotalElement = document.getElementById('cart-total');
+      const cartModalTotalElement = document.getElementById('cart-modal-total');
+      
+      // Clear previous content
+      cartItemsElement.innerHTML = '';
+      cartModalItemsElement.innerHTML = '';
+      
+      // If cart is empty, show message
+      if (cart.length === 0) {
+        cartItemsElement.innerHTML = '<div class="text-center text-gray-400 py-6">Your cart is empty</div>';
+        cartModalItemsElement.innerHTML = '<div class="text-center text-gray-400 py-6">Your cart is empty</div>';
+        cartTotalElement.textContent = 'KSh 0';
+        cartModalTotalElement.textContent = 'KSh 0';
+        return;
+      }
+      
+      // Calculate total
+      let total = 0;
+      
+      // Add each item to the cart display
+      cart.forEach((item, index) => {
+        total += parseInt(item.price);
+        
+        // Create item element for order form
+        const itemElement = document.createElement('div');
+        itemElement.className = 'flex justify-between items-center';
+        itemElement.innerHTML = `
+          <div>
+            <p class="font-medium">${item.name}</p>
+            <p class="text-sm text-gray-400">${item.type}</p>
+          </div>
+          <div class="flex items-center">
+            <span class="mr-4">KSh ${item.price}</span>
+            <button class="remove-item text-red-500 hover:text-red-300" data-index="${index}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        cartItemsElement.appendChild(itemElement);
+        
+        // Create item element for modal
+        const modalItemElement = document.createElement('div');
+        modalItemElement.className = 'flex justify-between items-center';
+        modalItemElement.innerHTML = `
+          <div>
+            <p class="font-medium">${item.name}</p>
+            <p class="text-sm text-gray-400">${item.type}</p>
+          </div>
+          <div class="flex items-center">
+            <span class="mr-4">KSh ${item.price}</span>
+            <button class="remove-item-modal text-red-500 hover:text-red-300" data-index="${index}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        cartModalItemsElement.appendChild(modalItemElement);
+      });
+      
+      // Update totals
+      cartTotalElement.textContent = `KSh ${total}`;
+      cartModalTotalElement.textContent = `KSh ${total}`;
+      
+      // Add event listeners to remove buttons
+      document.querySelectorAll('.remove-item').forEach(button => {
+        button.addEventListener('click', function() {
+          const index = parseInt(this.getAttribute('data-index'));
+          removeCartItem(index);
+        });
+      });
+      
+      document.querySelectorAll('.remove-item-modal').forEach(button => {
+        button.addEventListener('click', function() {
+          const index = parseInt(this.getAttribute('data-index'));
+          removeCartItem(index);
+        });
+      });
+    }
+    
+    // Remove an item from the cart
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartCount();
+      updateCartDisplay();
+    }
+    
+    // Save cart to localStorage
+    function saveCart() {
+      localStorage.setItem('techneonCart', JSON.stringify(cart));
+    }
+    
+    // Add service to cart
+    function addServiceToCart(serviceName) {
+      cart.push({
+        name: serviceName,
+        type: 'Service',
+        price: getServicePrice(serviceName)
+      });
+      saveCart();
+      updateCartCount();
+      updateCartDisplay();
+      
+      // Show notification
+      Toastify({
+        text: `${serviceName} added to your order`,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "linear-gradient(to right, #00f3ff, #bf00ff)",
+        stopOnFocus: true
+      }).showToast();
+    }
+    
+    // Add product to cart
+    function addProductToCart(productName, price) {
+      cart.push({
+        name: productName,
+        type: 'Product',
+        price: price
+      });
+      saveCart();
+      updateCartCount();
+      updateCartDisplay();
+      
+      // Show notification
+      Toastify({
+        text: `${productName} added to your cart`,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "linear-gradient(to right, #bf00ff, #ff00ff)",
+        stopOnFocus: true
+      }).showToast();
+    }
+    
+    // Get service price (dummy implementation)
+    function getServicePrice(serviceName) {
+      const prices = {
+        'Printing': 20,
+        'Lamination': 80,
+        'Photocopying': 5,
+        'Cyber Services': 100
+      };
+      return prices[serviceName] || 50;
+    }
+    
+    // File upload handling
+    function handleFileUpload(files) {
+      const uploadedFilesContainer = document.getElementById('uploaded-files');
+      uploadedFilesContainer.innerHTML = '';
+      
+      Array.from(files).forEach(file => {
+        // Create thumbnail container
+        const thumbnailContainer = document.createElement('div');
+        thumbnailContainer.className = 'cyberpunk-card p-4 neon-border flex flex-col items-center';
+        
+        // File icon based on extension
+        const extension = file.name.split('.').pop().toLowerCase();
+        let iconClass;
+        
+        switch(extension) {
+          case 'pdf':
+            iconClass = 'fa-file-pdf';
+            break;
+          case 'jpg':
+          case 'jpeg':
+          case 'png':
+            iconClass = 'fa-file-image';
+            break;
+          case 'doc':
+          case 'docx':
+            iconClass = 'fa-file-word';
+            break;
+          default:
+            iconClass = 'fa-file';
+        }
+        
+        // Create icon and filename elements
+        const icon = document.createElement('i');
+        icon.className = `fas ${iconClass} text-4xl mb-2 neon-text`;
+        
+        const fileName = document.createElement('p');
+        fileName.className = 'text-sm text-center truncate w-full';
+        fileName.textContent = file.name;
+        
+        const fileSize = document.createElement('p');
+        fileSize.className = 'text-xs text-gray-400';
+        fileSize.textContent = formatFileSize(file.size);
+        
+        // Add to container
+        thumbnailContainer.appendChild(icon);
+        thumbnailContainer.appendChild(fileName);
+        thumbnailContainer.appendChild(fileSize);
+        uploadedFilesContainer.appendChild(thumbnailContainer);
+      });
+      
+      // Show notification
+      Toastify({
+        text: `${files.length} file(s) ready for printing`,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "linear-gradient(to right, #ff00ff, #00f3ff)",
+        stopOnFocus: true
+      }).showToast();
+      
+      // Automatically add printing service to cart
+      if (files.length > 0) {
+        addServiceToCart('Printing');
+      }
+    }
+    
+    // Format file size
+    function formatFileSize(bytes) {
+      if (bytes < 1024) {
+        return bytes + ' bytes';
+      } else if (bytes < 1048576) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+      } else {
+        return (bytes / 1048576).toFixed(1) + ' MB';
+      }
+    }
+    
+    // DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize
+      updateCartCount();
+      updateCartDisplay();
+      
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const navMenu = document.getElementById('nav-menu');
+      
+      mobileMenuButton.addEventListener('click', function() {
+        navMenu.classList.toggle('hidden');
+      });
+      
+      // Add service to cart
+      document.querySelectorAll('.add-service').forEach(button => {
+        button.addEventListener('click', function() {
+          const service = this.getAttribute('data-service');
+          addServiceToCart(service);
+        });
+      });
+      
+      // Add product to cart
+      document.querySelectorAll('.add-product').forEach(button => {
+        button.addEventListener('click', function() {
+          const product = this.getAttribute('data-product');
+          const price = this.getAttribute('data-price');
+          addProductToCart(product, price);
+        });
+      });
+      
+      // File upload zone
+      const uploadZone = document.getElementById('upload-zone');
+      const fileInput = document.getElementById('file-input');
+      
+      uploadZone.addEventListener('click', function() {
+        fileInput.click();
+      });
+      
+      fileInput.addEventListener('change', function() {
+        handleFileUpload(this.files);
+      });
+      
+      // Drag and drop
+      uploadZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadZone.classList.add('dragover');
+      });
+      
+      uploadZone.addEventListener('dragleave', function() {
+        uploadZone.classList.remove('dragover');
+      });
+      
+      uploadZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        handleFileUpload(e.dataTransfer.files);
+      });
+      
+      // Cart modal
+      const cartButton = document.getElementById('cart-button');
+      const cartModal = document.getElementById('cart-modal');
+      const closeCartButton = document.getElementById('close-cart');
+      const cartModalBackdrop = document.getElementById('cart-modal-backdrop');
+      
+      cartButton.addEventListener('click', function() {
+        cartModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeCartButton.addEventListener('click', function() {
+        cartModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      cartModalBackdrop.addEventListener('click', function() {
+        cartModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Clear cart
+      document.getElementById('clear-cart').addEventListener('click', function() {
+        cart = [];
+        saveCart();
+        updateCartCount();
+        updateCartDisplay();
+        
+        // Show notification
+        Toastify({
+          text: "Cart cleared",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          backgroundColor: "linear-gradient(to right, #ff0000, #ff5500)",
+          stopOnFocus: true
+        }).showToast();
+      });
+      
+      // Order form submission
+      document.getElementById('order-form-element').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (cart.length === 0) {
+          // Show notification
+          Toastify({
+            text: "Your cart is empty. Please add items before submitting.",
+            duration: 3000,
+            gravity: "top",
+            position: "right",
+            backgroundColor: "linear-gradient(to right, #ff0000, #ff5500)",
+            stopOnFocus: true
+          }).showToast();
+          return;
+        }
+        
+        // Show success modal
+        document.getElementById('success-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // Clear cart
+        cart = [];
+        saveCart();
+        updateCartCount();
+        updateCartDisplay();
+        
+        // Reset form
+        this.reset();
+      });
+      
+      // Close success modal
+      document.getElementById('close-success').addEventListener('click', function() {
+        document.getElementById('success-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Scroll effects
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            window.scrollTo({
+              top: target.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+          
+          // Close mobile menu if open
+          navMenu.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
